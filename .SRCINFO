@@ -1,7 +1,7 @@
 pkgbase = ditana-filesystem
 	pkgdesc = Base Ditana GNU/Linux files
 	pkgver = 2025.05.03
-	pkgrel = 1
+	pkgrel = 2
 	url = https://archlinux.org
 	arch = any
 	license = GPL-3.0-or-later
@@ -43,8 +43,6 @@ pkgbase = ditana-filesystem
 	source = subgid
 	source = subuid
 	source = 99-wheel-group
-	source = ditana-logo.png
-	source = ditana-logo.svg
 	sha256sums = 01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
 	sha256sums = e03bede3d258d680548696623d5979c6edf03272e801a813c81ba5a5c64f4f82
 	sha256sums = ed0cb4f1db4021f8c3b5ce78fdf91d2c0624708f58f36c9cf867f4d93c3bc6da
@@ -66,7 +64,5 @@ pkgbase = ditana-filesystem
 	sha256sums = e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 	sha256sums = e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 	sha256sums = 65ae53cdc6fd4d323e8bab7796c0f743744d181897a349bccdc2e4259cf60cfc
-	sha256sums = 214083cf874a95e9a9d994f50d3ea47b696d794c61a6a4f705e52561c8433dca
-	sha256sums = 98e9e87be089a2190c8550442a64b686d76bb1f5fc8b085c6a90c6a7033b1e5f
 
 pkgname = ditana-filesystem

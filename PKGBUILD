@@ -8,7 +8,7 @@
 
 pkgname=ditana-filesystem
 pkgver=2025.05.03
-pkgrel=1
+pkgrel=2
 pkgdesc='Base Ditana GNU/Linux files'
 arch=('any')
 license=('GPL-3.0-or-later')
@@ -79,14 +79,10 @@ sha256sums=('01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b'
 
 source+=(
     '99-wheel-group'
-    'ditana-logo.png'
-    'ditana-logo.svg'
 )
 
 sha256sums+=(
     '65ae53cdc6fd4d323e8bab7796c0f743744d181897a349bccdc2e4259cf60cfc'
-    '214083cf874a95e9a9d994f50d3ea47b696d794c61a6a4f705e52561c8433dca'
-    '98e9e87be089a2190c8550442a64b686d76bb1f5fc8b085c6a90c6a7033b1e5f'
 )
 
 package() {
@@ -221,8 +217,6 @@ package() {
 
   files+=(
     ["etc/sudoers.d/99-wheel-group"]="99-wheel-group:440:0:0"
-    ["usr/share/pixmaps/ditana-logo.png"]="ditana-logo.png:644:0:0"
-    ["usr/share/pixmaps/ditana-logo.svg"]="ditana-logo.svg:644:0:0"
   )
 
   cd "$pkgdir"
