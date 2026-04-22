@@ -7,8 +7,8 @@
 # while maintaining compatibility with Arch Linux updates.
 
 pkgname=ditana-filesystem
-pkgver=2025.05.03
-pkgrel=2
+pkgver=2025.10.12
+pkgrel=1
 pkgdesc='Base Ditana GNU/Linux files'
 arch=('any')
 license=('GPL-3.0-or-later')
@@ -34,6 +34,7 @@ backup=(
 )
 
 source=(
+  'LICENSE'
   'arch-release'
   'crypttab'
   'env-generator'
@@ -55,8 +56,8 @@ source=(
   'subgid'
   'subuid'
 )
-
-sha256sums=('01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b'
+sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
+            '01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b'
             'e03bede3d258d680548696623d5979c6edf03272e801a813c81ba5a5c64f4f82'
             'ed0cb4f1db4021f8c3b5ce78fdf91d2c0624708f58f36c9cf867f4d93c3bc6da'
             '244f0718ee2a9d6862ae59d6c18c1dd1568651eada91a704574fa527fbac2b3a'
@@ -72,7 +73,7 @@ sha256sums=('01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b'
             '6e13705ac4d6f69cdba118c6b70c722346fd3c45224133e6bbfe28aca719563c'
             'ec289c03aa0d150e90e8287f001c8e6552ab9dd54f450bdb5c2d2254e477965b'
             '3c89c201db78414ad04621c1b2adc3df6e63be6a3046f155d741bcb8436b5a84'
-            '30b97e8f5965744138f7a394e04454db6d509fb89e0a9b615bcd9037df3d6f2a'
+            '66a8eb40762f45fed8720ee6c1ff5c1a3a654cc3ac03c87739c4cb4084dc482f'
             'f1b45f29b1a6b6796190bea821aebdd85ea5107115d6e95a4f9f2f5c9292b575'
             'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
             'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855')
@@ -241,6 +242,8 @@ package() {
 
     install -vDm "$mode" -o "$user" -g "$group" "$srcdir/$source_file" "$target_file"
   done
+
+  install -vDm 644 "$srcdir/LICENSE" -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
 
 # vim:set ts=2 sw=2 et:

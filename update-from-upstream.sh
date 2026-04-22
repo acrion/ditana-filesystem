@@ -19,7 +19,7 @@ show_help() {
     echo ""
     echo "Example:"
     echo "  # First checkout the upstream repo:"
-    echo "  pikaur -G filesystem"
+    echo "  git clone https://gitlab.archlinux.org/archlinux/packaging/packages/filesystem.git"
     echo "  # Then run this script:"
     echo "  $0 /path/to/filesystem"
     echo ""
