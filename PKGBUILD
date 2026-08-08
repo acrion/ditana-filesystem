@@ -8,7 +8,7 @@
 
 pkgname=ditana-filesystem
 pkgver=2025.10.12
-pkgrel=1
+pkgrel=2
 pkgdesc='Base Ditana GNU/Linux files'
 arch=('any')
 license=('GPL-3.0-or-later')
@@ -79,7 +79,7 @@ sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
             'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855')
 
 source+=(
-    '99-wheel-group'
+    '01-wheel-group'
 )
 
 sha256sums+=(
@@ -217,7 +217,7 @@ package() {
   )
 
   files+=(
-    ["etc/sudoers.d/99-wheel-group"]="99-wheel-group:440:0:0"
+    ["etc/sudoers.d/01-wheel-group"]="01-wheel-group:440:0:0"
   )
 
   cd "$pkgdir"

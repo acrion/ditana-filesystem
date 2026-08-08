@@ -1,7 +1,7 @@
 pkgbase = ditana-filesystem
 	pkgdesc = Base Ditana GNU/Linux files
 	pkgver = 2025.10.12
-	pkgrel = 1
+	pkgrel = 2
 	url = https://archlinux.org
 	arch = any
 	license = GPL-3.0-or-later
@@ -43,7 +43,7 @@ pkgbase = ditana-filesystem
 	source = tmpfiles
 	source = subgid
 	source = subuid
-	source = 99-wheel-group
+	source = 01-wheel-group
 	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
 	sha256sums = 01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
 	sha256sums = e03bede3d258d680548696623d5979c6edf03272e801a813c81ba5a5c64f4f82
