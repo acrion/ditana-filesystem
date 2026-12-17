@@ -8,12 +8,13 @@
 
 pkgname=ditana-filesystem
 pkgver=2025.10.12
-pkgrel=2
+pkgrel=3
 pkgdesc='Base Ditana GNU/Linux files'
 arch=('any')
 license=('GPL-3.0-or-later')
 url='https://archlinux.org'
 depends=('iana-etc')
+checkdepends=('kmod')
 provides=("filesystem=${pkgver}")
 conflicts=('filesystem')
 backup=(
@@ -78,13 +79,34 @@ sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
             'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
             'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855')
 
+# ditana-zfs-bclone.conf is temporary: once the Ditana repository has an OpenZFS with
+# both fixes (openzfs/zfs#19813 and openzfs/zfs#20236), remove it in the next release,
+# together with its checksum, its entry in files, check() and checkdepends. Neither
+# adding nor removing it needs an install script, because mkinitcpio's pacman hook
+# rebuilds the initramfs when a package adds, changes or removes a file in
+# /usr/lib/modprobe.d.
 source+=(
     '01-wheel-group'
+    'ditana-zfs-bclone.conf'
 )
 
 sha256sums+=(
     '65ae53cdc6fd4d323e8bab7796c0f743744d181897a349bccdc2e4259cf60cfc'
+    '9d4beccf4aa9e6cef4d47b43598f262a0f9059e8217dcb93f5ad469f14b2683b'
 )
+
+check() {
+  # modprobe skips a line it cannot parse and succeeds all the same, and a comment that
+  # ends in a backslash swallows the line below it. So what counts is what modprobe has
+  # read, its complaints included, minus what it reports for an empty configuration: it
+  # always adds the module options on the kernel command line, here the build host's.
+  local from_file
+  from_file="$(comm -13 \
+    <(modprobe --config /dev/null --showconfig 2>&1 | sort) \
+    <(modprobe --config ditana-zfs-bclone.conf --showconfig 2>&1 | sort))"
+  echo "modprobe reads: $from_file"
+  [[ "$from_file" == 'options zfs zfs_bclone_enabled=0' ]]
+}
 
 package() {
   local group link mode source_file user
@@ -218,6 +240,7 @@ package() {
 
   files+=(
     ["etc/sudoers.d/01-wheel-group"]="01-wheel-group:440:0:0"
+    ["usr/lib/modprobe.d/ditana-zfs-bclone.conf"]="ditana-zfs-bclone.conf:644:0:0"
   )
 
   cd "$pkgdir"
